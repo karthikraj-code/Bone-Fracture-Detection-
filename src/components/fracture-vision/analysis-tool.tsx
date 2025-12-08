@@ -15,8 +15,8 @@ import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { FileImage, Loader2, Send, Upload } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect, useRef, useState, type FC, type RefObject } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef, useState, type FC, type RefObject } from 'react';
+import { useFormStatus } from 'react-dom';
 import PredictionResult from './prediction-result';
 import ResultSkeleton from './result-skeleton';
 
@@ -154,7 +154,7 @@ function ResultContent({ state }: { state: AnalyzeImageState }) {
 }
 
 export default function AnalysisTool() {
-  const [state, formAction] = useFormState(analyzeImage, initialState);
+  const [state, formAction] = useActionState(analyzeImage, initialState);
   const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
