@@ -12,7 +12,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { FileImage, Loader2, Send, Upload } from 'lucide-react';
 import Image from 'next/image';
 import { useActionState, useEffect, useRef, useState, type FC, type RefObject } from 'react';
@@ -60,10 +59,6 @@ const FormContent: FC<FormContentProps> = ({
   handleDragOver,
   fileInputRef,
 }) => {
-  const placeholderImage = PlaceHolderImages.find(
-    (img) => img.id === 'xray-placeholder'
-  );
-
   return (
     <Card className="sticky top-8">
       <CardHeader>
@@ -81,15 +76,12 @@ const FormContent: FC<FormContentProps> = ({
             onDragOver={handleDragOver}
           >
             <div className="relative aspect-square w-full rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/50 p-4 text-center transition-colors hover:border-primary hover:bg-muted flex flex-col items-center justify-center">
-              {imagePreview || placeholderImage?.imageUrl ? (
+              {imagePreview ? (
                 <Image
-                  src={imagePreview || placeholderImage!.imageUrl}
+                  src={imagePreview}
                   alt="X-ray preview"
                   fill
                   className="object-contain rounded-md"
-                  data-ai-hint={
-                    !imagePreview ? placeholderImage?.imageHint : undefined
-                  }
                 />
               ) : (
                 <>
